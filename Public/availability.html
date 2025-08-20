@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ DTH | Disponibilidad</title>
+    
+    <meta name="description" content="Calendario de disponibilidad de DJ DTH.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Teko:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- Base Styles --- */
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            background-color: #000000; 
+            color: #f1f1f1;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Teko', sans-serif;
+        }
+        
+        /* --- Animated Gradient Background --- */
+        .animated-gradient-bg {
+            background: linear-gradient(-45deg, #000000, #11001c, #000000, #0c001a);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Navigation --- */
+        .nav-link {
+            transition: color 0.3s ease, letter-spacing 0.3s ease;
+            letter-spacing: 0.1em;
+        }
+        .nav-link:hover {
+            color: #a78bfa;
+            letter-spacing: 0.15em;
+        }
+        
+        /* --- General Components --- */
+        .section-title {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #a78bfa;
+        }
+        
+        /* --- Form Elements --- */
+        .lang-switcher select {
+            background-color: rgba(17, 25, 40, 0.75);
+            color: #e5e7eb;
+            border: 1px solid rgba(255, 255, 255, 0.125);
+            border-radius: 0.5rem;
+            padding: 0.5rem 2.5rem 0.5rem 1rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='%23e5e7eb' class='w-6 h-6'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m19.5 8.25-7.5 7.5-7.5-7.5' /%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 1.25em;
+            cursor: pointer;
+        }
+        
+        /* --- Calendar Styles --- */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+        .day {
+            transition: all 0.2s ease-in-out;
+            position: relative;
+        }
+        .day.booked {
+            background-color: rgba(220, 38, 38, 0.3);
+            color: #fca5a5;
+            border-color: #dc2626;
+            cursor: not-allowed;
+        }
+        .day.today {
+            border-color: #a78bfa;
+            color: #a78bfa;
+        }
+        .day.selected {
+            background-color: #4c1d95;
+            color: white;
+            transform: scale(1.05);
+        }
+        .btn-primary {
+            background-color: #7c3aed;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #6d28d9;
+        }
+        .btn-secondary {
+            background-color: #374151;
+            transition: background-color 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #4b5563;
+        }
+        .btn-primary:disabled, .btn-secondary:disabled {
+            background-color: #4b5563;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body class="antialiased animated-gradient-bg">
+
+    <!-- Header and Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-md">
+        <nav class="container mx-auto px-6 py-5 flex justify-end items-center">
+            <div class="hidden lg:flex items-center space-x-8">
+                <a href="index.html" class="nav-link uppercase text-sm" data-key="nav_home">Inicio</a>
+                <a href="streaming.html" class="nav-link uppercase text-sm" data-key="nav_streaming">Streaming</a>
+                <a href="availability.html" class="nav-link uppercase text-sm" data-key="nav_availability">Disponibilidad</a>
+                <a href="gallery.html" class="nav-link uppercase text-sm" data-key="nav_gallery">Galería</a>
+                <a href="reviews.html" class="nav-link uppercase text-sm" data-key="nav_reviews">Reseñas</a>
+                <a href="videos.html" class="nav-link uppercase text-sm" data-key="nav_videos">Vídeos</a>
+                <a href="booking.html" class="nav-link uppercase text-sm" data-key="nav_contact">Booking</a>
+            </div>
+            <div class="flex items-center ml-8">
+                 <div class="lang-switcher mr-4">
+                     <select id="language-selector" onchange="switchLanguage(this.value)" class="focus:outline-none focus:ring-2 focus:ring-violet-500"></select>
+                 </div>
+                <button id="menu-btn" class="lg:hidden text-white focus:outline-none"><i class="fas fa-bars text-2xl"></i></button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden flex-col items-center space-y-6 py-6 bg-black/90">
+            <a href="index.html" class="nav-link uppercase text-sm" data-key="nav_home">Inicio</a>
+            <a href="streaming.html" class="nav-link uppercase text-sm" data-key="nav_streaming">Streaming</a>
+            <a href="availability.html" class="nav-link uppercase text-sm" data-key="nav_availability">Disponibilidad</a>
+            <a href="gallery.html" class="nav-link uppercase text-sm" data-key="nav_gallery">Galería</a>
+            <a href="reviews.html" class="nav-link uppercase text-sm" data-key="nav_reviews">Reseñas</a>
+            <a href="videos.html" class="nav-link uppercase text-sm" data-key="nav_videos">Vídeos</a>
+            <a href="booking.html" class="nav-link uppercase text-sm" data-key="nav_contact">Booking</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Availability Calendar Section -->
+        <section id="availability" class="min-h-screen flex items-center justify-center py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="section-title text-2xl mb-4" data-key="availability_title">Disponibilidad</h2>
+                    <p class="text-lg text-gray-400 font-light" data-key="availability_subtitle">
+                        Consulta mi calendario para ver las fechas disponibles y gestiona tus reservas.
+                    </p>
+                </div>
+                <div id="app-container" class="w-full max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Calendar Section -->
+                    <div class="lg:col-span-2 bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-6 shadow-2xl">
+                        <!-- Header -->
+                        <div class="flex items-center justify-between mb-6">
+                            <button id="prev-month-btn" class="p-2 rounded-full hover:bg-gray-700 transition-colors">
+                                <i class="fas fa-chevron-left w-6 h-6"></i>
+                            </button>
+                            <h2 id="month-year-header" class="font-display text-4xl lg:text-5xl text-violet-400 tracking-wider uppercase"></h2>
+                            <button id="next-month-btn" class="p-2 rounded-full hover:bg-gray-700 transition-colors">
+                                <i class="fas fa-chevron-right w-6 h-6"></i>
+                            </button>
+                        </div>
+
+                        <!-- Weekday Headers -->
+                        <div class="calendar-grid mb-2 text-center text-sm text-gray-400">
+                            <div data-key="day_sun">DOM</div>
+                            <div data-key="day_mon">LUN</div>
+                            <div data-key="day_tue">MAR</div>
+                            <div data-key="day_wed">MIÉ</div>
+                            <div data-key="day_thu">JUE</div>
+                            <div data-key="day_fri">VIE</div>
+                            <div data-key="day_sat">SÁB</div>
+                        </div>
+
+                        <!-- Calendar Days -->
+                        <div id="calendar-days-grid" class="calendar-grid">
+                            <!-- Days will be generated here by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Control Panel Section -->
+                    <div class="bg-gray-900/50 backdrop-blur-sm border border-gray-800 rounded-2xl p-6 shadow-2xl flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display text-3xl text-violet-400 border-b border-gray-700 pb-2 mb-4" data-key="panel_title">Estado del Día</h3>
+                            <div id="selected-day-info" class="text-center py-8">
+                                <p class="text-gray-400" data-key="select_a_day">Selecciona un día en el calendario.</p>
+                            </div>
+                        </div>
+                        <div id="actions-container" class="space-y-3">
+                            <button id="book-day-btn" class="w-full text-white font-bold py-3 px-4 rounded-lg btn-primary" disabled>
+                                <i class="fas fa-calendar-check mr-2"></i> <span data-key="mark_booked">Marcar como Reservado</span>
+                            </button>
+                            <button id="unbook-day-btn" class="w-full text-white font-bold py-3 px-4 rounded-lg btn-secondary" disabled>
+                                <i class="fas fa-calendar-times mr-2"></i> <span data-key="mark_available">Marcar como Disponible</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://www.mixcloud.com/live/Pachi5000/" target="_blank" aria-label="Visita mi perfil de Mixcloud" class="text-2xl hover:text-violet-400 transition-colors"><i class="fab fa-mixcloud"></i></a>
+                <a href="https://www.instagram.com/dth_dj_official/" target="_blank" aria-label="Visita mi perfil de Instagram" class="text-2xl hover:text-pink-500 transition-colors"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61579142442501" target="_blank" aria-label="Visita mi perfil de Facebook" class="text-2xl hover:text-blue-500 transition-colors"><i class="fab fa-facebook"></i></a>
+            </div>
+            <p class="font-light text-sm" data-key="footer_text">&copy; 2025 DJ DTH. Todos los derechos reservados. Música y vídeos producidos por DJ DTH son de su propiedad intelectual.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        // Firebase Imports
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- Main App Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Mobile Menu Toggle ---
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = mobileMenu.querySelectorAll('a');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+            });
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                });
+            });
+        
+            // --- Multi-language Functionality ---
+            let currentLang = 'es'; // Variable to store the current language
+            const languages = {
+                'de': 'Deutsch', 'en': 'English', 'es': 'Español', 'fr': 'Français', 'it': 'Italiano', 'pt': 'Português'
+            };
+            const translations = {
+                en: {
+                    'nav_home': 'Home', 'nav_streaming': 'Streaming', 'nav_availability': 'Availability', 'nav_gallery': 'Gallery', 'nav_reviews': 'Reviews', 'nav_videos': 'Videos', 'nav_contact': 'Booking',
+                    'availability_title': 'Availability', 'availability_subtitle': 'Check my calendar for available dates and manage your bookings.',
+                    'panel_title': 'Day Status', 'select_a_day': 'Select a day on the calendar.', 'mark_booked': 'Mark as Booked', 'mark_available': 'Mark as Available', 'status_booked': 'Booked', 'status_available': 'Available',
+                    'footer_text': '© 2025 DJ DTH. All rights reserved. Music and videos produced by DJ DTH are his intellectual property.',
+                    'day_sun': 'SUN', 'day_mon': 'MON', 'day_tue': 'TUE', 'day_wed': 'WED', 'day_thu': 'THU', 'day_fri': 'FRI', 'day_sat': 'SAT',
+                },
+                es: {
+                    'nav_home': 'Inicio', 'nav_streaming': 'Streaming', 'nav_availability': 'Disponibilidad', 'nav_gallery': 'Galería', 'nav_reviews': 'Reseñas', 'nav_videos': 'Vídeos', 'nav_contact': 'Booking',
+                    'availability_title': 'Disponibilidad', 'availability_subtitle': 'Consulta mi calendario para ver las fechas disponibles y gestiona tus reservas.',
+                    'panel_title': 'Estado del Día', 'select_a_day': 'Selecciona un día en el calendario.', 'mark_booked': 'Marcar como Reservado', 'mark_available': 'Marcar como Disponible', 'status_booked': 'Reservado', 'status_available': 'Disponible',
+                    'footer_text': '© 2025 DJ DTH. Todos los derechos reservados. Música y vídeos producidos por DJ DTH son de su propiedad intelectual.',
+                    'day_sun': 'DOM', 'day_mon': 'LUN', 'day_tue': 'MAR', 'day_wed': 'MIÉ', 'day_thu': 'JUE', 'day_fri': 'VIE', 'day_sat': 'SÁB',
+                },
+                de: {
+                    'nav_home': 'Startseite', 'nav_streaming': 'Streaming', 'nav_availability': 'Verfügbarkeit', 'nav_gallery': 'Galerie', 'nav_reviews': 'Bewertungen', 'nav_videos': 'Videos', 'nav_contact': 'Buchung',
+                    'availability_title': 'Verfügbarkeit', 'availability_subtitle': 'Überprüfe meinen Kalender auf verfügbare Termine und verwalte deine Buchungen.',
+                    'panel_title': 'Tagesstatus', 'select_a_day': 'Wähle einen Tag im Kalender aus.', 'mark_booked': 'Als gebucht markieren', 'mark_available': 'Als verfügbar markieren', 'status_booked': 'Gebucht', 'status_available': 'Verfügbar',
+                    'footer_text': '© 2025 DJ DTH. Alle Rechte vorbehalten. Von DJ DTH produzierte Musik und Videos sind sein geistiges Eigentum.',
+                    'day_sun': 'SO', 'day_mon': 'MO', 'day_tue': 'DI', 'day_wed': 'MI', 'day_thu': 'DO', 'day_fri': 'FR', 'day_sat': 'SA',
+                },
+                fr: {
+                    'nav_home': 'Accueil', 'nav_streaming': 'Streaming', 'nav_availability': 'Disponibilité', 'nav_gallery': 'Galerie', 'nav_reviews': 'Avis', 'nav_videos': 'Vidéos', 'nav_contact': 'Réservation',
+                    'availability_title': 'Disponibilité', 'availability_subtitle': 'Consultez mon calendrier pour les dates disponibles et gérez vos réservations.',
+                    'panel_title': 'Statut du Jour', 'select_a_day': 'Sélectionnez un jour sur le calendrier.', 'mark_booked': 'Marquer comme Réservé', 'mark_available': 'Marquer como Disponible', 'status_booked': 'Réservé', 'status_available': 'Disponible',
+                    'footer_text': '© 2025 DJ DTH. Tous droits réservés. La musique et les vidéos produites par DJ DTH sont sa propriété intellectuelle.',
+                    'day_sun': 'DIM', 'day_mon': 'LUN', 'day_tue': 'MAR', 'day_wed': 'MER', 'day_thu': 'JEU', 'day_fri': 'VEN', 'day_sat': 'SAM',
+                },
+                it: {
+                    'nav_home': 'Home', 'nav_streaming': 'Streaming', 'nav_availability': 'Disponibilità', 'nav_gallery': 'Galleria', 'nav_reviews': 'Recensioni', 'nav_videos': 'Video', 'nav_contact': 'Prenotazione',
+                    'availability_title': 'Disponibilità', 'availability_subtitle': 'Controlla il mio calendario per le date disponibili e gestisci le tue prenotazioni.',
+                    'panel_title': 'Stato del Giorno', 'select_a_day': 'Seleziona un giorno sul calendario.', 'mark_booked': 'Segna come Prenotato', 'mark_available': 'Segna come Disponibile', 'status_booked': 'Prenotato', 'status_available': 'Disponibile',
+                    'footer_text': '© 2025 DJ DTH. Tutti i diritti riservati. La musica e i video prodotti da DJ DTH sono di sua proprietà intellettuale.',
+                    'day_sun': 'DOM', 'day_mon': 'LUN', 'day_tue': 'MAR', 'day_wed': 'MER', 'day_thu': 'GIO', 'day_fri': 'VEN', 'day_sat': 'SAB',
+                },
+                pt: {
+                    'nav_home': 'Início', 'nav_streaming': 'Streaming', 'nav_availability': 'Disponibilidade', 'nav_gallery': 'Galeria', 'nav_reviews': 'Avaliações', 'nav_videos': 'Vídeos', 'nav_contact': 'Agendamento',
+                    'availability_title': 'Disponibilidade', 'availability_subtitle': 'Consulte meu calendário para datas disponíveis e gerencie suas reservas.',
+                    'panel_title': 'Status do Dia', 'select_a_day': 'Selecione um dia no calendário.', 'mark_booked': 'Marcar como Reservado', 'mark_available': 'Marcar como Disponível', 'status_booked': 'Reservado', 'status_available': 'Disponível',
+                    'footer_text': '© 2025 DJ DTH. Todos os direitos reservados. Músicas e vídeos produzidos por DJ DTH são de sua propriedade intelectual.',
+                    'day_sun': 'DOM', 'day_mon': 'SEG', 'day_tue': 'TER', 'day_wed': 'QUA', 'day_thu': 'QUI', 'day_fri': 'SEX', 'day_sat': 'SÁB',
+                }
+            };
+
+            // Fallback for missing translations
+            Object.keys(languages).forEach(lang => {
+                if (!translations[lang]) {
+                    translations[lang] = translations.en; 
+                }
+            });
+
+            // Populate language selector
+            const languageSelector = document.getElementById('language-selector');
+            Object.keys(languages).sort((a,b) => languages[a].localeCompare(languages[b])).forEach(langCode => {
+                const option = document.createElement('option');
+                option.value = langCode;
+                option.textContent = languages[langCode];
+                languageSelector.appendChild(option);
+            });
+            
+            // --- Global Language Switcher ---
+            window.switchLanguage = (lang) => {
+                currentLang = lang;
+                document.querySelectorAll('[data-key]').forEach(element => {
+                    const key = element.getAttribute('data-key');
+                    if (translations[lang] && translations[lang][key]) {
+                        element.innerHTML = translations[lang][key];
+                    }
+                });
+                document.documentElement.lang = lang;
+                document.getElementById('language-selector').value = lang;
+            };
+
+            // --- Calendar Logic ---
+            let calendarCurrentDate = new Date();
+            let calendarSelectedDate = null;
+            let calendarBookings = new Set();
+            let calendarUnsubscribe = () => {};
+
+            const calendarMonthYearHeader = document.getElementById('month-year-header');
+            const calendarDaysGrid = document.getElementById('calendar-days-grid');
+            const calendarPrevMonthBtn = document.getElementById('prev-month-btn');
+            const calendarNextMonthBtn = document.getElementById('next-month-btn');
+            const calendarSelectedDayInfo = document.getElementById('selected-day-info');
+            const calendarBookDayBtn = document.getElementById('book-day-btn');
+            const calendarUnbookDayBtn = document.getElementById('unbook-day-btn');
+            
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+            const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+            const app = initializeApp(firebaseConfig, "DJCalendarApp"); // Give a unique name
+            const db = getFirestore(app);
+            const auth = getAuth(app);
+
+            async function setupCalendarAuth() {
+                 try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    
+                    if (auth.currentUser) {
+                        const preselectedDate = localStorage.getItem('selectedBookingDate');
+                        if(preselectedDate){
+                            const selected = new Date(preselectedDate + 'T00:00:00');
+                            calendarCurrentDate = new Date(selected.getFullYear(), selected.getMonth(), 1);
+                            calendarSelectedDate = selected;
+                            localStorage.removeItem('selectedBookingDate'); // Clear it after use
+                        }
+                        listenForBookings(); // Set up the listener ONCE after authentication.
+                    } else {
+                        console.error("Calendar Authentication failed.");
+                        calendarSelectedDayInfo.innerHTML = `<p class="text-red-400">Error de autenticación.</p>`;
+                    }
+                } catch (error) {
+                    console.error("Calendar Authentication error:", error);
+                    calendarSelectedDayInfo.innerHTML = `<p class="text-red-400">Error de autenticación.</p>`;
+                }
+            }
+
+            function renderCalendar() {
+                calendarDaysGrid.innerHTML = '';
+                const year = calendarCurrentDate.getFullYear();
+                const month = calendarCurrentDate.getMonth();
+
+                const monthName = calendarCurrentDate.toLocaleDateString(currentLang, { month: 'long' });
+                calendarMonthYearHeader.textContent = `${monthName.charAt(0).toUpperCase() + monthName.slice(1)} ${year}`;
+
+                const firstDayOfMonth = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                
+                for (let i = 0; i < firstDayOfMonth; i++) {
+                    const emptyCell = document.createElement('div');
+                    calendarDaysGrid.appendChild(emptyCell);
+                }
+
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const dayCell = document.createElement('div');
+                    dayCell.textContent = day;
+                    dayCell.classList.add('day', 'border', 'border-gray-800', 'rounded-lg', 'h-16', 'flex', 'items-center', 'justify-center', 'cursor-pointer', 'hover:bg-gray-700');
+                    const date = new Date(year, month, day);
+                    const dateString = date.toISOString().split('T')[0];
+
+                    if (calendarBookings.has(dateString)) {
+                        dayCell.classList.add('booked');
+                    }
+                    if (day === new Date().getDate() && month === new Date().getMonth() && year === new Date().getFullYear()) {
+                        dayCell.classList.add('today');
+                    }
+                    if (calendarSelectedDate && date.getTime() === calendarSelectedDate.getTime()) {
+                        dayCell.classList.add('selected');
+                    }
+
+                    dayCell.addEventListener('click', () => {
+                        calendarSelectedDate = date;
+                        updateSelection();
+                    });
+                    calendarDaysGrid.appendChild(dayCell);
+                }
+            }
+            
+            function updateSelection() {
+                document.querySelectorAll('.day.selected').forEach(d => d.classList.remove('selected'));
+                if (calendarSelectedDate) {
+                    const day = calendarSelectedDate.getDate();
+                    const dayCell = Array.from(calendarDaysGrid.children).find(c => c.textContent == day && c.classList.contains('day'));
+                    if (dayCell) {
+                        dayCell.classList.add('selected');
+                    }
+                    updatePanel();
+                }
+            }
+
+            function updatePanel() {
+                if (!calendarSelectedDate) {
+                    calendarSelectedDayInfo.innerHTML = `<p class="text-gray-400" data-key="select_a_day">${translations[currentLang]['select_a_day']}</p>`;
+                    calendarBookDayBtn.disabled = true;
+                    calendarUnbookDayBtn.disabled = true;
+                    return;
+                }
+                
+                const dateString = calendarSelectedDate.toISOString().split('T')[0];
+                const isBooked = calendarBookings.has(dateString);
+
+                calendarSelectedDayInfo.innerHTML = `
+                    <p class="font-display text-4xl text-white">${calendarSelectedDate.toLocaleDateString(currentLang, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                    <p class="mt-2 text-xl font-bold ${isBooked ? 'text-red-500' : 'text-green-400'}">${isBooked ? translations[currentLang]['status_booked'] : translations[currentLang]['status_available']}</p>
+                `;
+                calendarBookDayBtn.disabled = isBooked;
+                calendarUnbookDayBtn.disabled = !isBooked;
+            }
+
+            async function setBookingStatus(date, book) {
+                if (!auth.currentUser || !date) return;
+                const dateString = date.toISOString().split('T')[0];
+                const docRef = doc(db, `artifacts/${appId}/users/${auth.currentUser.uid}/bookings`, dateString);
+                try {
+                    if (book) {
+                        await setDoc(docRef, { bookedAt: new Date() });
+                    } else {
+                        await deleteDoc(docRef);
+                    }
+                } catch (error) {
+                    console.error("Error updating booking status: ", error);
+                }
+            }
+
+            function listenForBookings() {
+                if (!auth.currentUser) return;
+                const bookingsRef = collection(db, `artifacts/${appId}/users/${auth.currentUser.uid}/bookings`);
+                
+                calendarUnsubscribe = onSnapshot(bookingsRef, (snapshot) => {
+                    calendarBookings.clear();
+                    snapshot.forEach(doc => {
+                        calendarBookings.add(doc.id);
+                    });
+                    renderCalendar();
+                    updateSelection();
+                });
+            }
+            
+            calendarPrevMonthBtn.addEventListener('click', () => {
+                calendarCurrentDate.setMonth(calendarCurrentDate.getMonth() - 1);
+                renderCalendar();
+            });
+
+            calendarNextMonthBtn.addEventListener('click', () => {
+                calendarCurrentDate.setMonth(calendarCurrentDate.getMonth() + 1);
+                renderCalendar();
+            });
+
+            calendarBookDayBtn.addEventListener('click', () => setBookingStatus(calendarSelectedDate, true));
+            calendarUnbookDayBtn.addEventListener('click', () => setBookingStatus(calendarSelectedDate, false));
+
+            // --- Initial Page Setup ---
+            const userLang = navigator.language.slice(0, 2);
+            const defaultLang = Object.keys(languages).includes(userLang) ? userLang : 'es';
+            switchLanguage(defaultLang);
+            setupCalendarAuth(); // Initialize calendar after main setup
+
+        });
+    </script>
+</body>

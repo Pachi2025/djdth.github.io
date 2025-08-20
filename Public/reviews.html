@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ DTH | Reseñas</title>
+    
+    <meta name="description" content="Lee lo que los clientes dicen sobre las actuaciones de DJ DTH.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Teko:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- Base Styles --- */
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            background-color: #000000; 
+            color: #f1f1f1;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Teko', sans-serif;
+        }
+        
+        /* --- Animated Gradient Background --- */
+        .animated-gradient-bg {
+            background: linear-gradient(-45deg, #000000, #11001c, #000000, #0c001a);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Navigation --- */
+        .nav-link {
+            transition: color 0.3s ease, letter-spacing 0.3s ease;
+            letter-spacing: 0.1em;
+        }
+        .nav-link:hover {
+            color: #a78bfa;
+            letter-spacing: 0.15em;
+        }
+        
+        /* --- General Components --- */
+        .section-title {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #a78bfa;
+        }
+        
+        /* --- Form Elements --- */
+        .lang-switcher select {
+            background-color: rgba(17, 25, 40, 0.75);
+            color: #e5e7eb;
+            border: 1px solid rgba(255, 255, 255, 0.125);
+            border-radius: 0.5rem;
+            padding: 0.5rem 2.5rem 0.5rem 1rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='%23e5e7eb' class='w-6 h-6'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m19.5 8.25-7.5 7.5-7.5-7.5' /%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 1.25em;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="antialiased animated-gradient-bg">
+
+    <!-- Header and Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-md">
+        <nav class="container mx-auto px-6 py-5 flex justify-end items-center">
+            <div class="hidden lg:flex items-center space-x-8">
+                <a href="index.html" class="nav-link uppercase text-sm" data-key="nav_home">Inicio</a>
+                <a href="streaming.html" class="nav-link uppercase text-sm" data-key="nav_streaming">Streaming</a>
+                <a href="availability.html" class="nav-link uppercase text-sm" data-key="nav_availability">Disponibilidad</a>
+                <a href="gallery.html" class="nav-link uppercase text-sm" data-key="nav_gallery">Galería</a>
+                <a href="reviews.html" class="nav-link uppercase text-sm" data-key="nav_reviews">Reseñas</a>
+                <a href="videos.html" class="nav-link uppercase text-sm" data-key="nav_videos">Vídeos</a>
+                <a href="reservations.html" class="nav-link uppercase text-sm" data-key="nav_contact">Booking</a>
+            </div>
+            <div class="flex items-center ml-8">
+                 <div class="lang-switcher mr-4">
+                     <select id="language-selector" onchange="switchLanguage(this.value)" class="focus:outline-none focus:ring-2 focus:ring-violet-500"></select>
+                 </div>
+                <button id="menu-btn" class="lg:hidden text-white focus:outline-none"><i class="fas fa-bars text-2xl"></i></button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden flex-col items-center space-y-6 py-6 bg-black/90">
+            <a href="index.html" class="nav-link uppercase text-sm" data-key="nav_home">Inicio</a>
+            <a href="streaming.html" class="nav-link uppercase text-sm" data-key="nav_streaming">Streaming</a>
+            <a href="availability.html" class="nav-link uppercase text-sm" data-key="nav_availability">Disponibilidad</a>
+            <a href="gallery.html" class="nav-link uppercase text-sm" data-key="nav_gallery">Galería</a>
+            <a href="reviews.html" class="nav-link uppercase text-sm" data-key="nav_reviews">Reseñas</a>
+            <a href="videos.html" class="nav-link uppercase text-sm" data-key="nav_videos">Vídeos</a>
+            <a href="reservations.html" class="nav-link uppercase text-sm" data-key="nav_contact">Booking</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Reviews Section -->
+        <section id="reviews" class="py-32 md:py-40">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h2 class="section-title text-2xl mb-4" data-key="reviews_title">Reseñas</h2>
+                    <p class="text-lg text-gray-400 font-light" data-key="reviews_subtitle">
+                        Lo que dicen mis clientes sobre la experiencia.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto mt-16">
+                    <!-- Review 1 -->
+                    <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8 text-center">
+                        <div class="text-3xl text-violet-400 mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 italic mb-4" data-key="review_1_text">"¡Increíble! DTH llevó nuestra fiesta en la villa a otro nivel. La música fue perfecta y la energía increíble. ¡Totalmente recomendado!"</p>
+                        <p class="font-bold text-white">Alex S.</p>
+                        <p class="text-sm text-gray-500" data-key="review_1_event">Fiesta Privada, Ibiza</p>
+                    </div>
+                    <!-- Review 2 -->
+                    <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8 text-center">
+                        <div class="text-3xl text-violet-400 mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 italic mb-4" data-key="review_2_text">"El mejor DJ para un atardecer en barco. Entendió el ambiente a la perfección y todos nuestros invitados quedaron encantados."</p>
+                        <p class="font-bold text-white">Maria F.</p>
+                        <p class="text-sm text-gray-500" data-key="review_2_event">Evento en Barco, Costa Rica</p>
+                    </div>
+                    <!-- Review 3 -->
+                    <div class="bg-gray-900/50 border border-gray-800 rounded-2xl p-8 text-center">
+                        <div class="text-3xl text-violet-400 mb-4">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 italic mb-4" data-key="review_3_text">"Sus streamings son geniales, pero tenerlo en persona es una experiencia inolvidable. Profesional y con un gusto musical impecable."</p>
+                        <p class="font-bold text-white">Javier G.</p>
+                        <p class="text-sm text-gray-500" data-key="review_3_event">Aniversario, Madrid</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://www.mixcloud.com/live/Pachi5000/" target="_blank" aria-label="Visita mi perfil de Mixcloud" class="text-2xl hover:text-violet-400 transition-colors"><i class="fab fa-mixcloud"></i></a>
+                <a href="https://www.instagram.com/dth_dj_official/" target="_blank" aria-label="Visita mi perfil de Instagram" class="text-2xl hover:text-pink-500 transition-colors"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61579142442501" target="_blank" aria-label="Visita mi perfil de Facebook" class="text-2xl hover:text-blue-500 transition-colors"><i class="fab fa-facebook"></i></a>
+            </div>
+            <p class="font-light text-sm" data-key="footer_text">&copy; 2025 DJ DTH. Todos los derechos reservados. Música y vídeos producidos por DJ DTH son de su propiedad intelectual.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        // --- Main App Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Mobile Menu Toggle ---
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = mobileMenu.querySelectorAll('a');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+            });
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                });
+            });
+        
+            // --- Multi-language Functionality ---
+            let currentLang = 'es'; // Variable to store the current language
+            const languages = {
+                'de': 'Deutsch', 'en': 'English', 'es': 'Español', 'fr': 'Français', 'it': 'Italiano', 'pt': 'Português'
+            };
+            const translations = {
+                en: {
+                    'nav_home': 'Home', 'nav_streaming': 'Streaming', 'nav_availability': 'Availability', 'nav_gallery': 'Gallery', 'nav_reviews': 'Reviews', 'nav_videos': 'Videos', 'nav_contact': 'Booking',
+                    'reviews_title': 'Reviews', 'reviews_subtitle': 'What my clients say about the experience.',
+                    'review_1_text': '"Incredible! DTH took our villa party to another level. The music was perfect and the energy was amazing. Totally recommended!"', 'review_1_event': 'Private Party, Ibiza',
+                    'review_2_text': '"The best DJ for a sunset on a boat. He understood the vibe perfectly and all our guests were delighted."', 'review_2_event': 'Boat Event, Costa Rica',
+                    'review_3_text': '"His streams are great, but having him in person is an unforgettable experience. Professional and with impeccable musical taste."', 'review_3_event': 'Anniversary, Madrid',
+                    'footer_text': '© 2025 DJ DTH. All rights reserved. Music and videos produced by DJ DTH are his intellectual property.',
+                },
+                es: {
+                    'nav_home': 'Inicio', 'nav_streaming': 'Streaming', 'nav_availability': 'Disponibilidad', 'nav_gallery': 'Galería', 'nav_reviews': 'Reseñas', 'nav_videos': 'Vídeos', 'nav_contact': 'Booking',
+                    'reviews_title': 'Reseñas', 'reviews_subtitle': 'Lo que dicen mis clientes sobre la experiencia.',
+                    'review_1_text': '"¡Increíble! DTH llevó nuestra fiesta en la villa a otro nivel. La música fue perfecta y la energía increíble. ¡Totalmente recomendado!"', 'review_1_event': 'Fiesta Privada, Ibiza',
+                    'review_2_text': '"El mejor DJ para un atardecer en barco. Entendió el ambiente a la perfección y todos nuestros invitados quedaron encantados."', 'review_2_event': 'Evento en Barco, Costa Rica',
+                    'review_3_text': '"Sus streamings son geniales, pero tenerlo en persona es una experiencia inolvidable. Profesional y con un gusto musical impecable."', 'review_3_event': 'Aniversario, Madrid',
+                    'footer_text': '© 2025 DJ DTH. Todos los derechos reservados. Música y vídeos producidos por DJ DTH son de su propiedad intelectual.',
+                },
+                de: {
+                    'nav_home': 'Startseite', 'nav_streaming': 'Streaming', 'nav_availability': 'Verfügbarkeit', 'nav_gallery': 'Galerie', 'nav_reviews': 'Bewertungen', 'nav_videos': 'Videos', 'nav_contact': 'Buchung',
+                    'reviews_title': 'Bewertungen', 'reviews_subtitle': 'Was meine Kunden über die Erfahrung sagen.',
+                    'review_1_text': '"Unglaublich! DTH hat unsere Villa-Party auf ein neues Level gehoben. Die Musik war perfekt und die Energie unglaublich. Absolut empfehlenswert!"', 'review_1_event': 'Private Party, Ibiza',
+                    'review_2_text': '"Der beste DJ für einen Sonnenuntergang auf einem Boot. Er hat die Stimmung perfekt verstanden und alle unsere Gäste waren begeistert."', 'review_2_event': 'Boot-Event, Costa Rica',
+                    'review_3_text': '"Seine Streams sind großartig, aber ihn persönlich zu erleben, ist eine unvergessliche Erfahrung. Professionell und mit tadellosem Musikgeschmack."', 'review_3_event': 'Jubiläum, Madrid',
+                    'footer_text': '© 2025 DJ DTH. Alle Rechte vorbehalten. Von DJ DTH produzierte Musik und Videos sind sein geistiges Eigentum.',
+                },
+                fr: {
+                    'nav_home': 'Accueil', 'nav_streaming': 'Streaming', 'nav_availability': 'Disponibilité', 'nav_gallery': 'Galerie', 'nav_reviews': 'Avis', 'nav_videos': 'Vidéos', 'nav_contact': 'Réservation',
+                    'reviews_title': 'Avis', 'reviews_subtitle': 'Ce que mes clients disent de l\'expérience.',
+                    'review_1_text': '"Incroyable ! DTH a élevé notre fête de villa à un autre niveau. La musique était parfaite et l\'énergie incroyable. Totalement recommandé !"', 'review_1_event': 'Fête Privée, Ibiza',
+                    'review_2_text': '"Le meilleur DJ pour un coucher de soleil en bateau. Il a parfaitement compris l\'ambiance et tous nos invités étaient ravis."', 'review_2_event': 'Événement en Bateau, Costa Rica',
+                    'review_3_text': '"Ses streams sont géniaux, mais l\'avoir en personne est une expérience inoubliable. Professionnel et avec un goût musical impeccable."', 'review_3_event': 'Anniversaire, Madrid',
+                    'footer_text': '© 2025 DJ DTH. Tous droits réservés. La musique et les vidéos produites par DJ DTH sont sa propriété intellectuelle.',
+                },
+                it: {
+                    'nav_home': 'Home', 'nav_streaming': 'Streaming', 'nav_availability': 'Disponibilità', 'nav_gallery': 'Galleria', 'nav_reviews': 'Recensioni', 'nav_videos': 'Video', 'nav_contact': 'Prenotazione',
+                    'reviews_title': 'Recensioni', 'reviews_subtitle': 'Cosa dicono i miei clienti dell\'esperienza.',
+                    'review_1_text': '"Incredibile! DTH ha portato la nostra festa in villa a un altro livello. La musica era perfetta e l\'energia incredibile. Assolutamente consigliato!"', 'review_1_event': 'Festa Privata, Ibiza',
+                    'review_2_text': '"Il miglior DJ per un tramonto in barca. Ha capito perfettamente l\'atmosfera e tutti i nostri ospiti sono rimasti incantati."', 'review_2_event': 'Evento in Barca, Costa Rica',
+                    'review_3_text': '"I suoi streaming sono fantastici, ma averlo di persona è un\'esperienza indimenticabile. Professionale e con un gusto musicale impeccabile."', 'review_3_event': 'Anniversario, Madrid',
+                    'footer_text': '© 2025 DJ DTH. Tutti i diritti riservati. La musica e i video prodotti da DJ DTH sono di sua proprietà intellettuale.',
+                },
+                pt: {
+                    'nav_home': 'Início', 'nav_streaming': 'Streaming', 'nav_availability': 'Disponibilidade', 'nav_gallery': 'Galeria', 'nav_reviews': 'Avaliações', 'nav_videos': 'Vídeos', 'nav_contact': 'Agendamento',
+                    'reviews_title': 'Avaliações', 'reviews_subtitle': 'O que meus clientes dizem sobre a experiência.',
+                    'review_1_text': '"Incrível! DTH levou nossa festa na villa a outro nível. A música estava perfeita e a energia incrível. Totalmente recomendado!"', 'review_1_event': 'Festa Privada, Ibiza',
+                    'review_2_text': '"O melhor DJ para um pôr do sol em um barco. Ele entendeu perfeitamente a vibe e todos os nossos convidados ficaram encantados."', 'review_2_event': 'Evento em Barco, Costa Rica',
+                    'review_3_text': '"Suas transmissões são ótimas, mas tê-lo pessoalmente é uma experiência inesquecível. Profissional e com um gosto musical impecável."', 'review_3_event': 'Aniversário, Madrid',
+                    'footer_text': '© 2025 DJ DTH. Todos os direitos reservados. Músicas e vídeos produzidos por DJ DTH são de sua propriedade intelectual.',
+                }
+            };
+
+            // Fallback for missing translations
+            Object.keys(languages).forEach(lang => {
+                if (!translations[lang]) {
+                    translations[lang] = translations.en; 
+                }
+            });
+
+            // Populate language selector
+            const languageSelector = document.getElementById('language-selector');
+            Object.keys(languages).sort((a,b) => languages[a].localeCompare(languages[b])).forEach(langCode => {
+                const option = document.createElement('option');
+                option.value = langCode;
+                option.textContent = languages[langCode];
+                languageSelector.appendChild(option);
+            });
+            
+            // --- Global Language Switcher ---
+            window.switchLanguage = (lang) => {
+                currentLang = lang;
+                document.querySelectorAll('[data-key]').forEach(element => {
+                    const key = element.getAttribute('data-key');
+                    if (translations[lang] && translations[lang][key]) {
+                        element.innerHTML = translations[lang][key];
+                    }
+                });
+                document.documentElement.lang = lang;
+                document.getElementById('language-selector').value = lang;
+            };
+
+            // --- Initial Page Setup ---
+            const userLang = navigator.language.slice(0, 2);
+            const defaultLang = Object.keys(languages).includes(userLang) ? userLang : 'es';
+            switchLanguage(defaultLang);
+        });
+    </script>
+</body>
+</html>

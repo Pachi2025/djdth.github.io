@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ DTH | Booking</title>
+    
+    <meta name="description" content="Reserva tu evento privado con DJ DTH.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Teko:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+    <style>
+        /* --- Base Styles --- */
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            background-color: #000000; 
+            color: #f1f1f1;
+            overflow-x: hidden;
+        }
+        .font-display {
+            font-family: 'Teko', sans-serif;
+        }
+        
+        /* --- Animated Gradient Background --- */
+        .animated-gradient-bg {
+            background: linear-gradient(-45deg, #000000, #11001c, #000000, #0c001a);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* --- Navigation --- */
+        .nav-link {
+            transition: color 0.3s ease, letter-spacing 0.3s ease;
+            letter-spacing: 0.1em;
+        }
+        .nav-link:hover {
+            color: #a78bfa;
+            letter-spacing: 0.15em;
+        }
+        
+        /* --- General Components --- */
+        .section-title {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: #a78bfa;
+        }
+
+        /* --- Form Elements --- */
+        .lang-switcher select {
+            background-color: rgba(17, 25, 40, 0.75);
+            color: #e5e7eb;
+            border: 1px solid rgba(255, 255, 255, 0.125);
+            border-radius: 0.5rem;
+            padding: 0.5rem 2.5rem 0.5rem 1rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke-width='2' stroke='%23e5e7eb' class='w-6 h-6'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m19.5 8.25-7.5 7.5-7.5-7.5' /%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 1.25em;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: #7c3aed;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background-color: #6d28d9;
+        }
+        .btn-secondary {
+            background-color: #374151;
+            transition: background-color 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background-color: #4b5563;
+        }
+    </style>
+</head>
+<body class="antialiased animated-gradient-bg">
+
+    <!-- Header and Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-md">
+        <nav class="container mx-auto px-6 py-5 flex justify-end items-center">
+            <div class="hidden lg:flex items-center space-x-8">
+                <a href="index.html" class="nav-link uppercase text-sm" data-key="nav_home">Inicio</a>
+                <a href="streaming.html" class="nav-link uppercase text-sm" data-key="nav_streaming">Streaming</a>
+                <a href="availability.html" class="nav-link uppercase text-sm" data-key="nav_availability">Disponibilidad</a>
+                <a href="gallery.html" class="nav-link uppercase text-sm" data-key="nav_gallery">Galería</a>
+                <a href="reviews.html" class="nav-link uppercase text-sm" data-key="nav_reviews">Reseñas</a>
+                <a href="videos.html" class="nav-link uppercase text-sm" data-key="nav_videos">Vídeos</a>
+                <a href="booking.html" class="nav-link uppercase text-sm" data-key="nav_contact">Booking</a>
+            </div>
+            <div class="flex items-center ml-8">
+                 <div class="lang-switcher mr-4">
+                     <select id="language-selector" onchange="switchLanguage(this.value)" class="focus:outline-none focus:ring-2 focus:ring-violet-500"></select>
+                 </div>
+                <button id="menu-btn" class="lg:hidden text-white focus:outline-none"><i class="fas fa-bars text-2xl"></i></button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden flex-col items-center space-y-6 py-6 bg-black/90">
+            <a href="index.html" class="nav-link uppercase text-sm" data-key="nav_home">Inicio</a>
+            <a href="streaming.html" class="nav-link uppercase text-sm" data-key="nav_streaming">Streaming</a>
+            <a href="availability.html" class="nav-link uppercase text-sm" data-key="nav_availability">Disponibilidad</a>
+            <a href="gallery.html" class="nav-link uppercase text-sm" data-key="nav_gallery">Galería</a>
+            <a href="reviews.html" class="nav-link uppercase text-sm" data-key="nav_reviews">Reseñas</a>
+            <a href="videos.html" class="nav-link uppercase text-sm" data-key="nav_videos">Vídeos</a>
+            <a href="booking.html" class="nav-link uppercase text-sm" data-key="nav_contact">Booking</a>
+        </div>
+    </header>
+
+    <main>
+       <!-- Contact Section -->
+        <section id="contact" class="min-h-screen flex items-center justify-center py-24">
+            <div class="container mx-auto px-6 text-center max-w-3xl">
+                <h2 class="section-title text-2xl mb-4" data-key="contact_title">Reserva tu Evento</h2>
+                <p class="text-lg text-gray-400 mb-10 font-light" data-key="contact_subtitle">
+                    ¿Listo para transformar tu casa en el mejor club o quieres un streaming privado? Hablemos.
+                </p>
+                 <div class="max-w-md mx-auto mb-10 space-y-4 text-left">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="first-name-input" class="block text-violet-400 mb-2 font-bold" data-key="first_name_label">Nombre</label>
+                            <input type="text" id="first-name-input" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-violet-500 text-white">
+                        </div>
+                        <div>
+                            <label for="last-name-input" class="block text-violet-400 mb-2 font-bold" data-key="last_name_label">Apellidos</label>
+                            <input type="text" id="last-name-input" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-violet-500 text-white">
+                        </div>
+                    </div>
+                     <div>
+                        <label for="email-input" class="block text-violet-400 mb-2 font-bold" data-key="email_label">Correo Electrónico</label>
+                        <input type="email" id="email-input" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-violet-500 text-white">
+                    </div>
+                    <div>
+                        <label for="phone-input" class="block text-violet-400 mb-2 font-bold" data-key="phone_label">Teléfono de Contacto</label>
+                        <input type="tel" id="phone-input" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-violet-500 text-white">
+                    </div>
+                    <div>
+                        <label for="event-date-input" class="block text-violet-400 mb-2 font-bold" data-key="event_date_label">Elige la fecha de tu evento</label>
+                        <input type="date" id="event-date-input" class="w-full bg-gray-800 border border-gray-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-violet-500 text-white" style="color-scheme: dark;">
+                        <p class="text-sm text-gray-400 mt-2 text-center" data-key="check_availability_cta">Seleccionar una fecha te llevará al calendario de disponibilidad.</p>
+                    </div>
+                    <div class="pt-4 text-center">
+                        <button id="generate-qr-btn" class="text-white font-bold py-3 px-6 rounded-lg btn-secondary">
+                            <i class="fas fa-qrcode mr-2"></i> <span data-key="generate_qr_btn">Generar QR para App</span>
+                        </button>
+                        <div id="qrcode-container" class="mt-4 flex justify-center"></div>
+                        <p id="qr-info-text" class="text-sm text-gray-400 mt-2 opacity-0 transition-opacity duration-300" data-key="qr_code_info">Escanea este código con tu app de reservas.</p>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-x-8 gap-y-4">
+                    <a href="mailto:dthdj2023@gmail.com" class="text-lg hover:text-violet-400 transition-colors inline-flex items-center font-light">
+                        <i class="fas fa-envelope mr-3"></i>
+                        <span>dthdj2023@gmail.com</span>
+                    </a>
+                    <a href="tel:0034691085579" class="text-lg hover:text-violet-400 transition-colors inline-flex items-center font-light">
+                        <i class="fas fa-phone mr-3"></i>
+                        <span>0034 691 085 579</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://www.mixcloud.com/live/Pachi5000/" target="_blank" aria-label="Visita mi perfil de Mixcloud" class="text-2xl hover:text-violet-400 transition-colors"><i class="fab fa-mixcloud"></i></a>
+                <a href="https://www.instagram.com/dth_dj_official/" target="_blank" aria-label="Visita mi perfil de Instagram" class="text-2xl hover:text-pink-500 transition-colors"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61579142442501" target="_blank" aria-label="Visita mi perfil de Facebook" class="text-2xl hover:text-blue-500 transition-colors"><i class="fab fa-facebook"></i></a>
+            </div>
+            <p class="font-light text-sm" data-key="footer_text">&copy; 2025 DJ DTH. Todos los derechos reservados. Música y vídeos producidos por DJ DTH son de su propiedad intelectual.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        // --- Main App Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Mobile Menu Toggle ---
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = mobileMenu.querySelectorAll('a');
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+            });
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                });
+            });
+        
+            // --- Multi-language Functionality ---
+            let currentLang = 'es'; // Variable to store the current language
+            const languages = {
+                'de': 'Deutsch', 'en': 'English', 'es': 'Español', 'fr': 'Français', 'it': 'Italiano', 'pt': 'Português'
+            };
+            const translations = {
+                en: {
+                    'nav_home': 'Home', 'nav_streaming': 'Streaming', 'nav_availability': 'Availability', 'nav_gallery': 'Gallery', 'nav_reviews': 'Reviews', 'nav_videos': 'Videos', 'nav_contact': 'Booking',
+                    'contact_title': 'Book Your Event', 'contact_subtitle': 'Ready to turn your home into the best club or want a private stream? Let\'s talk.',
+                    'first_name_label': 'First Name', 'last_name_label': 'Last Name', 'email_label': 'Email', 'phone_label': 'Contact Phone', 'event_date_label': 'Choose your event date', 'check_availability_cta': 'Selecting a date will take you to the availability calendar.', 'generate_qr_btn': 'Generate QR for App', 'qr_code_info': 'Scan this code with your booking app.',
+                    'footer_text': '© 2025 DJ DTH. All rights reserved. Music and videos produced by DJ DTH are his intellectual property.',
+                },
+                es: {
+                    'nav_home': 'Inicio', 'nav_streaming': 'Streaming', 'nav_availability': 'Disponibilidad', 'nav_gallery': 'Galería', 'nav_reviews': 'Reseñas', 'nav_videos': 'Vídeos', 'nav_contact': 'Booking',
+                    'contact_title': 'Reserva tu Evento', 'contact_subtitle': '¿Listo para transformar tu casa en el mejor club o quieres un streaming privado? Hablemos.',
+                    'first_name_label': 'Nombre', 'last_name_label': 'Apellidos', 'email_label': 'Correo Electrónico', 'phone_label': 'Teléfono de Contacto', 'event_date_label': 'Elige la fecha de tu evento', 'check_availability_cta': 'Seleccionar una fecha te llevará al calendario de disponibilidad.', 'generate_qr_btn': 'Generar QR para App', 'qr_code_info': 'Escanea este código con tu app de reservas.',
+                    'footer_text': '© 2025 DJ DTH. Todos los derechos reservados. Música y vídeos producidos por DJ DTH son de su propiedad intelectual.',
+                },
+                de: {
+                    'nav_home': 'Startseite', 'nav_streaming': 'Streaming', 'nav_availability': 'Verfügbarkeit', 'nav_gallery': 'Galerie', 'nav_reviews': 'Bewertungen', 'nav_videos': 'Videos', 'nav_contact': 'Buchung',
+                    'contact_title': 'Buche dein Event', 'contact_subtitle': 'Bereit, dein Zuhause in den besten Club zu verwandeln oder möchtest du ein privates Streaming? Lass uns reden.',
+                    'first_name_label': 'Vorname', 'last_name_label': 'Nachname', 'email_label': 'E-Mail', 'phone_label': 'Kontakttelefon', 'event_date_label': 'Wähle dein Veranstaltungsdatum', 'check_availability_cta': 'Die Auswahl eines Datums führt dich zum Verfügbarkeitskalender.', 'generate_qr_btn': 'QR-Code für App generieren', 'qr_code_info': 'Scanne diesen Code mit deiner Buchungs-App.',
+                    'footer_text': '© 2025 DJ DTH. Alle Rechte vorbehalten. Von DJ DTH produzierte Musik und Videos sind sein geistiges Eigentum.',
+                },
+                fr: {
+                    'nav_home': 'Accueil', 'nav_streaming': 'Streaming', 'nav_availability': 'Disponibilité', 'nav_gallery': 'Galerie', 'nav_reviews': 'Avis', 'nav_videos': 'Vidéos', 'nav_contact': 'Réservation',
+                    'contact_title': 'Réservez votre Événement', 'contact_subtitle': 'Prêt à transformer votre maison en meilleur club ou vous voulez un streaming privé ? Parlons-en.',
+                    'first_name_label': 'Prénom', 'last_name_label': 'Nom de famille', 'email_label': 'E-mail', 'phone_label': 'Téléphone de Contact', 'event_date_label': 'Choisissez la date de votre événement', 'check_availability_cta': 'La sélection d\'une date vous amènera au calendrier des disponibilités.', 'generate_qr_btn': 'Générer QR pour App', 'qr_code_info': 'Scannez ce code avec votre application de réservation.',
+                    'footer_text': '© 2025 DJ DTH. Tous droits réservés. La musique et les vidéos produites par DJ DTH sont sa propriété intellectuelle.',
+                },
+                it: {
+                    'nav_home': 'Home', 'nav_streaming': 'Streaming', 'nav_availability': 'Disponibilità', 'nav_gallery': 'Galleria', 'nav_reviews': 'Recensioni', 'nav_videos': 'Video', 'nav_contact': 'Prenotazione',
+                    'contact_title': 'Prenota il tuo Evento', 'contact_subtitle': 'Pronto a trasformare la tua casa nel miglior club o vuoi uno streaming privato? Parliamone.',
+                    'first_name_label': 'Nome', 'last_name_label': 'Cognome', 'email_label': 'Email', 'phone_label': 'Telefono di Contatto', 'event_date_label': 'Scegli la data del tuo evento', 'check_availability_cta': 'Selezionando una data verrai indirizzato al calendario delle disponibilità.', 'generate_qr_btn': 'Genera QR per App', 'qr_code_info': 'Scansiona questo codice con la tua app di prenotazione.',
+                    'footer_text': '© 2025 DJ DTH. Tutti i diritti riservati. La musica e i video prodotti da DJ DTH sono di sua proprietà intellettuale.',
+                },
+                pt: {
+                    'nav_home': 'Início', 'nav_streaming': 'Streaming', 'nav_availability': 'Disponibilidade', 'nav_gallery': 'Galeria', 'nav_reviews': 'Avaliações', 'nav_videos': 'Vídeos', 'nav_contact': 'Agendamento',
+                    'contact_title': 'Reserve seu Evento', 'contact_subtitle': 'Pronto para transformar sua casa no melhor clube ou quer um streaming privado? Vamos conversar.',
+                    'first_name_label': 'Nome', 'last_name_label': 'Sobrenome', 'email_label': 'Email', 'phone_label': 'Telefone de Contato', 'event_date_label': 'Escolha la data do seu evento', 'check_availability_cta': 'A seleção de uma data o levará ao calendário de disponibilidade.', 'generate_qr_btn': 'Gerar QR para App', 'qr_code_info': 'Digitalize este código com seu aplicativo de reservas.',
+                    'footer_text': '© 2025 DJ DTH. Todos os direitos reservados. Músicas e vídeos produzidos por DJ DTH são de sua propriedade intelectual.',
+                }
+            };
+
+            // Fallback for missing translations
+            Object.keys(languages).forEach(lang => {
+                if (!translations[lang]) {
+                    translations[lang] = translations.en; 
+                }
+            });
+
+            // Populate language selector
+            const languageSelector = document.getElementById('language-selector');
+            Object.keys(languages).sort((a,b) => languages[a].localeCompare(languages[b])).forEach(langCode => {
+                const option = document.createElement('option');
+                option.value = langCode;
+                option.textContent = languages[langCode];
+                languageSelector.appendChild(option);
+            });
+            
+            // --- Global Language Switcher ---
+            window.switchLanguage = (lang) => {
+                currentLang = lang;
+                document.querySelectorAll('[data-key]').forEach(element => {
+                    const key = element.getAttribute('data-key');
+                    if (translations[lang] && translations[lang][key]) {
+                        element.innerHTML = translations[lang][key];
+                    }
+                });
+                document.documentElement.lang = lang;
+                document.getElementById('language-selector').value = lang;
+            };
+
+            // --- Event Date Input Logic ---
+            const eventDateInput = document.getElementById('event-date-input');
+            if (eventDateInput) {
+                eventDateInput.addEventListener('change', () => {
+                    const dateValue = eventDateInput.value;
+                    if (dateValue) {
+                        // Store the selected date to be used by the availability page
+                        localStorage.setItem('selectedBookingDate', dateValue);
+                        // Redirect to the availability page
+                        window.location.href = 'availability.html';
+                    }
+                });
+            }
+            
+            // --- QR Code Generator Logic ---
+            const generateQrBtn = document.getElementById('generate-qr-btn');
+            const qrCodeContainer = document.getElementById('qrcode-container');
+            const qrInfoText = document.getElementById('qr-info-text');
+            const firstNameInput = document.getElementById('first-name-input');
+            const lastNameInput = document.getElementById('last-name-input');
+            const emailInput = document.getElementById('email-input');
+            const phoneInput = document.getElementById('phone-input');
+
+            if (generateQrBtn) {
+                generateQrBtn.addEventListener('click', () => {
+                    const bookingData = {
+                        firstName: firstNameInput.value,
+                        lastName: lastNameInput.value,
+                        email: emailInput.value,
+                        phone: phoneInput.value,
+                        date: eventDateInput.value
+                    };
+
+                    const jsonData = JSON.stringify(bookingData);
+                    
+                    qrCodeContainer.innerHTML = '';
+                    new QRCode(qrCodeContainer, {
+                        text: jsonData,
+                        width: 128,
+                        height: 128,
+                        colorDark : "#e5e7eb",
+                        colorLight : "#111827",
+                        correctLevel : QRCode.CorrectLevel.H
+                    });
+                    qrInfoText.classList.remove('opacity-0');
+                });
+            }
+
+
+            // --- Initial Page Setup ---
+            const userLang = navigator.language.slice(0, 2);
+            const defaultLang = Object.keys(languages).includes(userLang) ? userLang : 'es';
+            switchLanguage(defaultLang);
+        });
+    </script>
+</body>
+</html>
